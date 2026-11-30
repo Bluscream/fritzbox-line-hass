@@ -5,7 +5,7 @@
       channels carry `mse` (negative dB) instead of `mer`, so worst MER now covers all channels;
       cable state text falls back to `trainState` once ready.
 - [ ] Verify DSL detection on a DSL box (only tested against the captured 7590 `dslStat`).
-- [ ] Decide on publishing (GitHub repo `Bluscream/fritzbox-line-hass`, release, brand).
+- [x] Published: https://github.com/Bluscream/fritzbox-line-hass, release v0.1.0 (2026-11-30).
 - [x] Old MQTT entities (13) and `mqtt_/fritzbox_extended.yaml.disabled` deleted (2026-11-30).
 - [x] Phone call counters (`dino/phonecalls`, counts only), DynDNS / MyFRITZ! / VPN / port forwards (`netMoni`) – 2026-11-30.
 - [ ] Call type 3 (rare, no duration) is counted as `other`; identify it (rejected/blocked?).
