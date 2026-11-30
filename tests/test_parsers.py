@@ -223,9 +223,18 @@ def test_failover_settings() -> None:
     settings = parse_failover_settings(load("hybridcfg.json"))
     assert settings == {
         "failover_enabled": True,
+        "backup_in_use": True,  # fixture captured while running on LTE
         "mode": "backup",
         "primary": "cable",
         "backup_device": "usb",
         "switch_to_backup_after_s": 180,
         "switch_back_after_s": 1800,
     }
+
+
+def test_failover_enabled_while_on_main_line() -> None:
+    from custom_components.fritzbox_line.parsers import parse_failover_settings
+
+    # Captured back on cable: failover still switched on, backup idle.
+    settings = parse_failover_settings({**load("hybridcfg.json"), "backup_active": "0"})
+    assert settings["failover_enabled"] is True and settings["backup_in_use"] is False

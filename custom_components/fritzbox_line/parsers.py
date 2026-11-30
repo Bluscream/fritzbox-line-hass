@@ -463,9 +463,13 @@ def parse_services(net_monitor: Json) -> OnlineServices:
 
 def parse_failover_settings(hybrid: Mapping[str, object]) -> dict[str, object]:
     """``generic/hybridcfg`` as the "Internet > Ausfallschutz" page shows it."""
+    mode = text(hybrid.get("mode"))
     return {
-        "failover_enabled": text(hybrid.get("backup_active")) == "1",
-        "mode": text(hybrid.get("mode")),
+        # "mode" is "backup" while failover is switched on; "backup_active" only says whether the
+        # backup is carrying traffic right now (1 on LTE, 0 back on the main line).
+        "failover_enabled": mode == "backup",
+        "backup_in_use": text(hybrid.get("backup_active")) == "1",
+        "mode": mode,
         "primary": text(hybrid.get("primary")),
         "backup_device": text(hybrid.get("secondary")),  # "usb" or "LAN:n"
         "switch_to_backup_after_s": integer(hybrid.get("backup_downtime")),
