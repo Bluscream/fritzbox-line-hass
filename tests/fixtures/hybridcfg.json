@@ -1,0 +1,11 @@
+{
+ "primary_sync_group": "sync_cable",
+ "backup_downtime": "180",
+ "backup_active": "1",
+ "backup_reverttime": "1800",
+ "secondary_sync_group": "sync_lte",
+ "mode": "backup",
+ "access_media": "usb,LAN:1,LAN:2,LAN:3",
+ "primary": "cable",
+ "secondary": "usb"
+}

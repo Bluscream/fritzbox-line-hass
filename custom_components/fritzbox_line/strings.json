@@ -1,0 +1,306 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "FRITZ!Box Line Monitor",
+        "description": "Use a FRITZ!Box user that may view settings (System → FRITZ!Box Users). The box's HTTPS certificate is self-signed, so certificate checking is off by default.",
+        "data": {
+          "host": "Address",
+          "username": "Username",
+          "password": "Password",
+          "verify_ssl": "Verify HTTPS certificate"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Log in again",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach a FRITZ!Box at this address.",
+      "invalid_auth": "The FRITZ!Box rejected the username or password.",
+      "invalid_host": "Enter a host name, IP address or URL."
+    },
+    "abort": {
+      "already_configured": "This FRITZ!Box is already configured.",
+      "reauth_successful": "Login updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Polling",
+        "data": {
+          "scan_interval": "Polling interval"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "line_type": {
+        "name": "Line type"
+      },
+      "active_connection": {
+        "name": "Active connection"
+      },
+      "max_downstream": {
+        "name": "Max downstream"
+      },
+      "max_upstream": {
+        "name": "Max upstream"
+      },
+      "received_bytes_today": {
+        "name": "Received today"
+      },
+      "sent_bytes_today": {
+        "name": "Sent today"
+      },
+      "received_bytes_this_month": {
+        "name": "Received this month"
+      },
+      "sent_bytes_this_month": {
+        "name": "Sent this month"
+      },
+      "online_time_this_month": {
+        "name": "Online time this month"
+      },
+      "power_usage": {
+        "name": "Power usage"
+      },
+      "cpu_load": {
+        "name": "CPU load"
+      },
+      "memory_used": {
+        "name": "Memory used"
+      },
+      "mesh_peers": {
+        "name": "Mesh peers"
+      },
+      "wan_port_speed": {
+        "name": "WAN port speed"
+      },
+      "cable_state": {
+        "name": "Cable state"
+      },
+      "cmts_vendor": {
+        "name": "CMTS vendor"
+      },
+      "docsis_software": {
+        "name": "DOCSIS software version"
+      },
+      "downstream_channels": {
+        "name": "Downstream channels"
+      },
+      "upstream_channels": {
+        "name": "Upstream channels"
+      },
+      "downstream_power_level": {
+        "name": "Downstream power level"
+      },
+      "upstream_power_level": {
+        "name": "Upstream power level"
+      },
+      "downstream_mer": {
+        "name": "Downstream MER (worst channel)"
+      },
+      "corrected_errors": {
+        "name": "Corrected errors"
+      },
+      "uncorrectable_errors": {
+        "name": "Uncorrectable errors"
+      },
+      "dsl_errors": {
+        "name": "DSL CRC errors (15 min)"
+      },
+      "dsl_dslam_rate_max": {
+        "name": "DSLAM max rate"
+      },
+      "dsl_dslam_rate_max_downstream": {
+        "name": "DSLAM max rate downstream"
+      },
+      "dsl_dslam_rate_max_upstream": {
+        "name": "DSLAM max rate upstream"
+      },
+      "dsl_dslam_rate_min": {
+        "name": "DSLAM min rate"
+      },
+      "dsl_dslam_rate_min_downstream": {
+        "name": "DSLAM min rate downstream"
+      },
+      "dsl_dslam_rate_min_upstream": {
+        "name": "DSLAM min rate upstream"
+      },
+      "dsl_line_capacity": {
+        "name": "Line capacity"
+      },
+      "dsl_line_capacity_downstream": {
+        "name": "Line capacity downstream"
+      },
+      "dsl_line_capacity_upstream": {
+        "name": "Line capacity upstream"
+      },
+      "dsl_current_rate": {
+        "name": "Current rate"
+      },
+      "dsl_current_rate_downstream": {
+        "name": "Current rate downstream"
+      },
+      "dsl_current_rate_upstream": {
+        "name": "Current rate upstream"
+      },
+      "dsl_min_effective_rate": {
+        "name": "Min effective rate"
+      },
+      "dsl_min_effective_rate_downstream": {
+        "name": "Min effective rate downstream"
+      },
+      "dsl_min_effective_rate_upstream": {
+        "name": "Min effective rate upstream"
+      },
+      "dsl_seamless_rate_adaptation": {
+        "name": "Seamless rate adaptation"
+      },
+      "dsl_seamless_rate_adaptation_downstream": {
+        "name": "Seamless rate adaptation downstream"
+      },
+      "dsl_seamless_rate_adaptation_upstream": {
+        "name": "Seamless rate adaptation upstream"
+      },
+      "dsl_bitswap": {
+        "name": "Bitswap"
+      },
+      "dsl_bitswap_downstream": {
+        "name": "Bitswap downstream"
+      },
+      "dsl_bitswap_upstream": {
+        "name": "Bitswap upstream"
+      },
+      "dsl_latency": {
+        "name": "Latency"
+      },
+      "dsl_latency_downstream": {
+        "name": "Latency downstream"
+      },
+      "dsl_latency_upstream": {
+        "name": "Latency upstream"
+      },
+      "dsl_inp": {
+        "name": "Impulse noise protection (INP)"
+      },
+      "dsl_inp_downstream": {
+        "name": "Impulse noise protection (INP) downstream"
+      },
+      "dsl_inp_upstream": {
+        "name": "Impulse noise protection (INP) upstream"
+      },
+      "dsl_g_inp": {
+        "name": "G.INP"
+      },
+      "dsl_g_inp_downstream": {
+        "name": "G.INP downstream"
+      },
+      "dsl_g_inp_upstream": {
+        "name": "G.INP upstream"
+      },
+      "dsl_snr_margin": {
+        "name": "SNR margin"
+      },
+      "dsl_snr_margin_downstream": {
+        "name": "SNR margin downstream"
+      },
+      "dsl_snr_margin_upstream": {
+        "name": "SNR margin upstream"
+      },
+      "dsl_attenuation": {
+        "name": "Line attenuation"
+      },
+      "dsl_attenuation_downstream": {
+        "name": "Line attenuation downstream"
+      },
+      "dsl_attenuation_upstream": {
+        "name": "Line attenuation upstream"
+      },
+      "dsl_line_length": {
+        "name": "Approximate line length"
+      },
+      "dsl_line_length_downstream": {
+        "name": "Approximate line length downstream"
+      },
+      "dsl_line_length_upstream": {
+        "name": "Approximate line length upstream"
+      },
+      "dsl_profile": {
+        "name": "Profile"
+      },
+      "dsl_profile_downstream": {
+        "name": "Profile downstream"
+      },
+      "dsl_profile_upstream": {
+        "name": "Profile upstream"
+      },
+      "dsl_vectoring": {
+        "name": "G.Vector"
+      },
+      "dsl_vectoring_downstream": {
+        "name": "G.Vector downstream"
+      },
+      "dsl_vectoring_upstream": {
+        "name": "G.Vector upstream"
+      },
+      "dsl_carrier_record": {
+        "name": "Carrier record"
+      },
+      "dsl_carrier_record_downstream": {
+        "name": "Carrier record downstream"
+      },
+      "dsl_carrier_record_upstream": {
+        "name": "Carrier record upstream"
+      },
+      "missed_calls_today": {
+        "name": "Missed calls today"
+      },
+      "dyndns_status": {
+        "name": "DynDNS status"
+      },
+      "port_forwards": {
+        "name": "Port forwards"
+      },
+      "vpn_connections": {
+        "name": "Active VPN connections"
+      },
+      "dvb_tv_channels": {
+        "name": "DVB-C TV stations"
+      },
+      "dvb_streams": {
+        "name": "Live-TV streams"
+      },
+      "ipv6_prefix": {
+        "name": "IPv6 prefix"
+      },
+      "dns_servers": {
+        "name": "DNS over TLS servers"
+      }
+    },
+    "binary_sensor": {
+      "main_line": {
+        "name": "Main line"
+      },
+      "backup_active": {
+        "name": "Running on backup connection"
+      },
+      "myfritz": {
+        "name": "MyFRITZ!"
+      },
+      "backup_ready": {
+        "name": "Backup connection ready"
+      },
+      "rate_shaped": {
+        "name": "Rate shaped"
+      }
+    }
+  }
+}

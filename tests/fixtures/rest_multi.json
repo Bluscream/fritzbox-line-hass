@@ -1,0 +1,347 @@
+{
+ "connections": {
+  "result": {
+   "connection": [
+    {
+     "ip6_mode": "ipv6_native",
+     "firewall_quiet": "0",
+     "ip4_masqaddr": "",
+     "username": "",
+     "conn_time": "21:45",
+     "dslencap": "dslencap_ether",
+     "is_active_internet_connection": "0",
+     "ip4_second_dns": "",
+     "ip4_first_dns": "",
+     "max_speed_up": "1000000",
+     "ip4_gateway": "",
+     "ip6_addr": "",
+     "filter_teredo": "0",
+     "enable": "1",
+     "ip6_second_dns": "",
+     "ip6_first_dns": "",
+     "ip4_uptime": "9776",
+     "conn_date": "29.11.2026",
+     "ip6_connstatus": "disconnected",
+     "providername": "other",
+     "ip4_mode": "ipv4_normal",
+     "filter_smtp": "1",
+     "name": "internet",
+     "media_type": "Cable",
+     "filter_netbios": "1",
+     "UID": "connection0001",
+     "ip4_connstatus": "disconnected",
+     "max_speed_down": "0",
+     "ip4_is_private": "0",
+     "ip6_uptime": "",
+     "filter_upnp": "1",
+     "ip4_active_mode": "ipv4_normal",
+     "ip6_prefix": ""
+    },
+    {
+     "ip6_mode": "ipv6_native",
+     "firewall_quiet": "0",
+     "ip4_masqaddr": "",
+     "username": "",
+     "conn_time": "21:49",
+     "dslencap": "dslencap_ether",
+     "is_active_internet_connection": "1",
+     "ip4_second_dns": "",
+     "ip4_first_dns": "",
+     "max_speed_up": "1000000",
+     "ip4_gateway": "",
+     "ip6_addr": "",
+     "filter_teredo": "0",
+     "enable": "1",
+     "ip6_second_dns": "",
+     "ip6_first_dns": "",
+     "ip4_uptime": "9530",
+     "conn_date": "29.11.2026",
+     "ip6_connstatus": "disabled",
+     "providername": "",
+     "ip4_mode": "ipv4_normal",
+     "filter_smtp": "0",
+     "name": "internet2",
+     "media_type": "LTE",
+     "filter_netbios": "0",
+     "UID": "connection0002",
+     "ip4_connstatus": "connected",
+     "max_speed_down": "1000000",
+     "ip4_is_private": "1",
+     "ip6_uptime": "",
+     "filter_upnp": "0",
+     "ip4_active_mode": "ipv4_normal",
+     "ip6_prefix": ""
+    },
+    {
+     "ip6_mode": "ipv6_native",
+     "firewall_quiet": "0",
+     "ip4_masqaddr": "",
+     "username": "",
+     "conn_time": "21:45",
+     "dslencap": "dslencap_ether",
+     "is_active_internet_connection": "0",
+     "ip4_second_dns": "",
+     "ip4_first_dns": "",
+     "max_speed_up": "1000000",
+     "ip4_gateway": "",
+     "ip6_addr": "",
+     "filter_teredo": "0",
+     "enable": "1",
+     "ip6_second_dns": "",
+     "ip6_first_dns": "",
+     "ip4_uptime": "9776",
+     "conn_date": "29.11.2026",
+     "ip6_connstatus": "disconnected",
+     "providername": "other",
+     "ip4_mode": "ipv4_off",
+     "filter_smtp": "0",
+     "name": "voip+tr069",
+     "media_type": "Cable",
+     "filter_netbios": "0",
+     "UID": "connection0003",
+     "ip4_connstatus": "disabled",
+     "max_speed_down": "0",
+     "ip4_is_private": "0",
+     "ip6_uptime": "",
+     "filter_upnp": "0",
+     "ip4_active_mode": "ipv4_off",
+     "ip6_prefix": ""
+    },
+    {
+     "ip6_mode": "ipv6_native",
+     "firewall_quiet": "0",
+     "ip4_masqaddr": "",
+     "username": "",
+     "conn_time": "21:46",
+     "dslencap": "dslencap_ipraw",
+     "is_active_internet_connection": "0",
+     "ip4_second_dns": "",
+     "ip4_first_dns": "",
+     "max_speed_up": "0",
+     "ip4_gateway": "",
+     "ip6_addr": "",
+     "filter_teredo": "0",
+     "enable": "1",
+     "ip6_second_dns": "",
+     "ip6_first_dns": "",
+     "ip4_uptime": "9716",
+     "conn_date": "29.11.2026",
+     "ip6_connstatus": "disabled",
+     "providername": "other",
+     "ip4_mode": "ipv4_normal",
+     "filter_smtp": "0",
+     "name": "avm-ipsec",
+     "media_type": "",
+     "filter_netbios": "0",
+     "UID": "connection0004",
+     "ip4_connstatus": "connected",
+     "max_speed_down": "0",
+     "ip4_is_private": "1",
+     "ip6_uptime": "",
+     "filter_upnp": "0",
+     "ip4_active_mode": "ipv4_normal",
+     "ip6_prefix": ""
+    }
+   ],
+   "check_status": "9",
+   "use_static_dns": "0",
+   "opmode": "opmode_standard",
+   "cmd_disconnect": "",
+   "dhcpc_hostname": "fritz.box",
+   "wan_bridge_gateway": "0.0.0.0",
+   "cmd_connect": "",
+   "is_ata": "0"
+  },
+  "duration": 7
+ },
+ "inetstat": {
+  "result": {
+   "Total": [
+    {
+     "OutgoingCalls": "173",
+     "BytesReceivedLow": "2120644562",
+     "PhyConnTimeOutgoing": "53538328",
+     "BytesSentLow": "4033580631",
+     "BytesReceivedHigh": "12292",
+     "BytesSentHigh": "6048"
+    }
+   ],
+   "ThisMonth": [
+    {
+     "OutgoingCalls": "0",
+     "BytesReceivedLow": "2656553603",
+     "PhyConnTimeOutgoing": "2377509",
+     "BytesSentLow": "4082563217",
+     "BytesReceivedHigh": "367",
+     "BytesSentHigh": "221"
+    }
+   ],
+   "Today": [
+    {
+     "OutgoingCalls": "0",
+     "BytesReceivedLow": "0",
+     "PhyConnTimeOutgoing": "0",
+     "BytesSentLow": "0",
+     "BytesReceivedHigh": "0",
+     "BytesSentHigh": "0"
+    }
+   ],
+   "LastWeek": [
+    {
+     "OutgoingCalls": "0",
+     "BytesReceivedLow": "1971666126",
+     "PhyConnTimeOutgoing": "476709",
+     "BytesSentLow": "3943848181",
+     "BytesReceivedHigh": "67",
+     "BytesSentHigh": "19"
+    }
+   ],
+   "timeknown": "1",
+   "LastMonth": [
+    {
+     "OutgoingCalls": "0",
+     "BytesReceivedLow": "358402126",
+     "PhyConnTimeOutgoing": "2678399",
+     "BytesSentLow": "3675432264",
+     "BytesReceivedHigh": "584",
+     "BytesSentHigh": "84"
+    }
+   ],
+   "ThisWeek": [
+    {
+     "OutgoingCalls": "0",
+     "BytesReceivedLow": "0",
+     "PhyConnTimeOutgoing": "0",
+     "BytesSentLow": "0",
+     "BytesReceivedHigh": "0",
+     "BytesSentHigh": "0"
+    }
+   ],
+   "Yesterday": [
+    {
+     "OutgoingCalls": "0",
+     "BytesReceivedLow": "0",
+     "PhyConnTimeOutgoing": "0",
+     "BytesSentLow": "0",
+     "BytesReceivedHigh": "0",
+     "BytesSentHigh": "0"
+    }
+   ],
+   "TimeStamp": "1796036400"
+  },
+  "duration": 2
+ },
+ "power": {
+  "result": {
+   "rate_sumcum": "45",
+   "rate_abcum": "0",
+   "rate_lteact": "0",
+   "rate_abact": "0",
+   "rate_usbhostcum": "27",
+   "rate_usbhostact": "27",
+   "rate_wlancum": "100",
+   "rate_ltecum": "0",
+   "rate_wlanact": "100",
+   "rate_systemcum": "72",
+   "rate_systemact": "69",
+   "rate_dspcum": "0",
+   "rate_sumact": "44",
+   "rate_dspact": "0"
+  },
+  "duration": 29
+ },
+ "eth_ports": {
+  "result": {
+   "eth": [
+    {
+     "ifname": "nsgmii0",
+     "eee_supported": "1",
+     "speed_list": "10,100,1000,2500",
+     "speed": "2500",
+     "UID": "ethport5514",
+     "function": "wan",
+     "label": "LAN:1",
+     "portmode": "0",
+     "eee_mode": "0",
+     "carrier": "1",
+     "mode": "2",
+     "eee_active": "0",
+     "maxspeed": "2500"
+    },
+    {
+     "ifname": "eth0",
+     "eee_supported": "1",
+     "speed_list": "10,100,1000",
+     "speed": "1000",
+     "UID": "ethport5513",
+     "function": "lan",
+     "label": "LAN:2",
+     "portmode": "0",
+     "eee_mode": "0",
+     "carrier": "1",
+     "mode": "2",
+     "eee_active": "0",
+     "maxspeed": "1000"
+    },
+    {
+     "ifname": "eth1",
+     "eee_supported": "1",
+     "speed_list": "10,100,1000",
+     "speed": "1000",
+     "UID": "ethport5512",
+     "function": "lan",
+     "label": "LAN:3",
+     "portmode": "0",
+     "eee_mode": "0",
+     "carrier": "1",
+     "mode": "2",
+     "eee_active": "1",
+     "maxspeed": "1000"
+    },
+    {
+     "ifname": "eth2",
+     "eee_supported": "1",
+     "speed_list": "10,100,1000",
+     "speed": "1000",
+     "UID": "ethport5511",
+     "function": "guest",
+     "label": "LAN:4",
+     "portmode": "0",
+     "eee_mode": "0",
+     "carrier": "1",
+     "mode": "2",
+     "eee_active": "1",
+     "maxspeed": "1000"
+    }
+   ]
+  },
+  "duration": 2
+ },
+ "nexus": {
+  "result": {
+   "master_ip": "0.0.0.0",
+   "role": "auto",
+   "enhanced_trust_mode_allowed": "1",
+   "peers": [
+    {
+     "peer": [
+      {
+       "product_name": "FRITZ!Repeater 3000",
+       "connected": "1",
+       "firmware_version": "174.08.25",
+       "iam_trusted": "0",
+       "ip": "192.0.2.2",
+       "meshconfig_disabled": "0",
+       "peer_trusted": "0",
+       "UID": "nexuspeer716"
+      }
+     ]
+    }
+   ],
+   "own_device_address": "00:00:00:00:00:00",
+   "is_master": "1",
+   "enhanced_trust_mode": ""
+  },
+  "duration": 1
+ }
+}

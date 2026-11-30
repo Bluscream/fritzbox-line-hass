@@ -1,0 +1,78 @@
+{
+ "pid": "docOv",
+ "hide": {
+  "userUp": true,
+  "shareUsb": true,
+  "autoUp": true,
+  "liveTv": true,
+  "ssoSet": true,
+  "update": true,
+  "wizUpdate": true,
+  "rrd": true
+ },
+ "timeTillLogout": "1200",
+ "time": [],
+ "data": {
+  "connectionData": {
+   "infoMiddle": {
+    "details": [],
+    "title": "Informationen zur Kabel-Verbindung"
+   },
+   "connectedText": "... Registrierung erfolgreich. Ihre Kabel-Internet-Verbindung ist nun aktiv. ...",
+   "modell": "FRITZ!Box 6690 Cable",
+   "fullLine": false,
+   "isDebug": false,
+   "externAPPicture": {
+    "base": "cable"
+   },
+   "line": [
+    {
+     "state": "training",
+     "stateTitle": "... Suche nach Downstream-Frequenz ..."
+    }
+   ],
+   "usFreqs": {
+    "max": 85,
+    "values": [],
+    "min": 5
+   },
+   "connectionType": "cable",
+   "debugidx": 0,
+   "frequencyBand": {
+    "docsis3_1": false,
+    "docsis3_0": false
+   },
+   "infoRight": {
+    "title": "Details zum Netzbetreiber",
+    "details": [
+     {
+      "value": "unbekannt",
+      "text": "CMTS-Hersteller:"
+     }
+    ]
+   },
+   "externAPHeader": "Kopfstelle (CMTS)",
+   "showCableImg": "cablegrid",
+   "frequencyScantext": "Verbindungsaufbau läuft... Dieser Vorgang kann je nach Anschluss einige Minuten dauern.",
+   "infoLeft": {
+    "title": "Details zur FRITZ!Box 6690 Cable",
+    "details": [
+     {
+      "value": "7.3.5.3.521",
+      "text": "DOCSIS-Software-Version:"
+     },
+     {
+      "value": "00:00:00:00:00:00",
+      "text": "CM MAC-Adresse:"
+     }
+    ]
+   },
+   "dsFreqs": {
+    "max": 1218,
+    "values": [],
+    "min": 108
+   }
+  }
+ },
+ "sid": "0"
+}

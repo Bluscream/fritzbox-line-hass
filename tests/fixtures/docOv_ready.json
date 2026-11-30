@@ -1,0 +1,172 @@
+{
+ "data": {
+  "connectionData": {
+   "infoMiddle": {
+    "details": [
+     {
+      "value": "aktiv",
+      "text": "Kabel-Internet:"
+     },
+     {
+      "value": "1 Stunde 27 Minuten",
+      "text": "Verbindungsdauer:"
+     },
+     {
+      "value": "DOCSIS 3.0 und DOCSIS 3.1",
+      "text": "Verbindungstyp:"
+     }
+    ],
+    "chartData": {
+     "subtitle": "im Downstream",
+     "title": "Nutzung der Kabel-Verbindung",
+     "max": 143750000,
+     "values": [
+      20696,
+      35481,
+      28353,
+      11657,
+      20307,
+      23655,
+      10917,
+      8457,
+      12249,
+      25885,
+      25885,
+      34017,
+      64046,
+      77455,
+      44125,
+      86795,
+      220201,
+      276095,
+      877968,
+      711066
+     ],
+     "currMax": 877968
+    },
+    "title": "Informationen zur Kabel-Verbindung",
+    "upDownInfos": {
+     "details": [
+      {
+       "usValue": 5,
+       "text": "Anzahl Kanäle:",
+       "dsValue": 29
+      }
+     ],
+     "sendingText": "in Senderichtung",
+     "receiveText": "in Empfangsrichtung"
+    }
+   },
+   "connectedText": "... Registrierung erfolgreich. Ihre Kabel-Internet-Verbindung ist nun aktiv. ...",
+   "modell": "FRITZ!Box 6690 Cable",
+   "fullLine": false,
+   "isDebug": false,
+   "externAPPicture": {
+    "base": "cable"
+   },
+   "line": [
+    {
+     "state": "ready",
+     "timePrefix": "Verbindungsdauer:",
+     "trainState": "aktiv",
+     "mode": "DOCSIS 3.0 und DOCSIS 3.1",
+     "trainStatePrefix": "Kabel-Internet:",
+     "time": "1 Stunde 27 Minuten"
+    }
+   ],
+   "usFreqs": {
+    "max": 85,
+    "values": {
+     "docsis3_1": [
+      [
+       29.775,
+       64.775
+      ]
+     ],
+     "docsis3_0": [
+      44.6,
+      30.8,
+      37.2,
+      51
+     ]
+    },
+    "min": 5
+   },
+   "connectionType": "cable",
+   "debugidx": 0,
+   "frequencyBand": {
+    "docsis3_1": true,
+    "docsis3_0": true
+   },
+   "infoRight": {
+    "title": "Details zum Netzbetreiber",
+    "details": [
+     {
+      "value": "unbekannt",
+      "text": "CMTS-Hersteller:"
+     }
+    ]
+   },
+   "externAPHeader": "Kopfstelle (CMTS)",
+   "showCableImg": "cablegrid",
+   "frequencyScantext": "Verbindungsaufbau läuft... Dieser Vorgang kann je nach Anschluss bis zu 5 Minuten dauern.",
+   "usRate": "56,7 Mbit/s",
+   "dsRate": "1150 Mbit/s",
+   "infoLeft": {
+    "title": "Details zur FRITZ!Box 6690 Cable",
+    "details": [
+     {
+      "value": "7.3.5.3.521",
+      "text": "DOCSIS-Software-Version:"
+     },
+     {
+      "value": "00:00:00:00:00:00",
+      "text": "CM MAC-Adresse:"
+     }
+    ]
+   },
+   "dsFreqs": {
+    "max": 1218,
+    "values": {
+     "docsis3_1": [
+      [
+       134.975,
+       324.975
+      ]
+     ],
+     "docsis3_0": [
+      578,
+      570,
+      618,
+      626,
+      634,
+      642,
+      650,
+      658,
+      666,
+      674,
+      682,
+      690,
+      114,
+      698,
+      706,
+      714,
+      722,
+      730,
+      738,
+      746,
+      754,
+      762,
+      770,
+      778,
+      786,
+      794,
+      802,
+      810
+     ]
+    },
+    "min": 108
+   }
+  }
+ }
+}

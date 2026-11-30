@@ -1,0 +1,480 @@
+<style type="text/css">
+.mainContent h2 {
+  margin-top: 1rem;
+}
+.no_points {
+  list-style-type: none;
+}
+.searchimg {
+  display: flex;
+  justify-content: center;
+}
+.tv_radio_count {
+  display: flex;
+  justify-content: center;
+}
+.tv_radio_count div {
+  margin: 0.5rem;
+}
+.tuner {
+  display: grid;
+  grid-template-columns: 60px 2fr 1.5fr 1fr 1fr;
+  justify-content: flex-start;
+  align-content: center;
+  align-items: center;
+  width: 100%;
+  height: 4.5rem;
+  box-shadow: 0 2px 5px 0 rgba(29, 35, 40, 0.35);
+  border-radius: 0.25rem;
+  margin-bottom: 0.5rem;
+}
+.tuner fos-icon{
+  margin-left: 1rem;
+}
+.tuner div{
+  font-size: 0.8rem;
+}
+.tuner div div{
+  font-weight: var(--font-weight-semibold);
+  font-size: 1rem;
+}
+button[name="activate"] {
+    float: right;
+    align-items: center;
+    background-color: var(--blue-100) !important;
+    border: 1px solid var(--blue-100);
+    border-radius: 0.25rem;
+    color: var(--color-text-bright) !important;
+}
+#uiSwitchDeactivate {
+  margin-top: 0.5rem;
+}
+#uiSwitchDeactivate:focus {
+  border-color: none;
+  box-shadow: none;
+  outline: none;
+}
+#scanFull .formular{
+  padding-left: 0rem;
+}
+#scanFull .label {
+  font-size: 0.8rem;
+}
+</style>
+<script type="module">
+import { h } from "/utils/dom.js";
+import ModalView from "/components/ModalView/ModalView.js";
+import progress from "/js/progress.js";
+function getAutoSelect(id, param) {
+  return html2.radios({
+    id: id + "Type",
+    name: param + "_type",
+    selected: "auto",
+    options: [
+      {
+        value: "auto",
+        text: "Automatisch"
+      },
+      {
+        value: "manu",
+        text: "Manuell"
+      }
+    ],
+    attr: {
+      onchange: function (event) {
+        if (jsl.getEvtValue(event) === "manu") {
+          jsl.show(id);
+        } else {
+          jsl.hide(id);
+        }
+      }
+    }
+  })
+}
+function addSearchModal() {
+  let startbutton = jsl.get("uiStartScan");
+  if (startbutton) {
+    startbutton.addEventListener("click", function(evt) {
+      const scanSettings = h(ModalView,
+        {
+          visible: true,
+          maxWidth: 40,
+          cancelButton: true,
+          minLevel: 1100,
+          removeByHiding: true,
+          label: "Sendersuchlauf starten",
+          header: "Wählen Sie die Einstellungen für den Sendersuchlauf aus",
+          buttons: [{
+              name: "continue",
+              is: "primary-button",
+              content: "Start",
+              onClick: () => {
+                  newval.submit("startscan");
+                  scanSettings.hide();
+                  jsl.disable("uiStartScan");
+                  jsl.show("uiProgressHeadline");
+                  jsl.show("uiStopScan");
+                  startScan();
+              }
+          }]
+        },
+        [
+          html2.radio({
+            name: "spectype",
+            checked: true,
+            label: "Standard Sendersuchlauf",
+            value: "standard",
+            attr: { onclick: () => {jsl.show("scanStandard"); jsl.hide("scanFull");} }
+          }),
+          html2.div(
+            {
+              id: "scanStandard",
+              class: "formular"
+            },
+            html2.checkbox({
+              name: "keep_channels_standard",
+              checked: true,
+              label: "Vorhandene Sender behalten"
+            })
+          ),
+          html2.br(),
+          html2.radio({
+            name: "spectype",
+            label: "Erweiterter Sendersuchlauf",
+            value: "fullspec",
+            attr: { onclick: () => {jsl.hide("scanStandard"); jsl.show("scanFull");} }
+          }),
+          html2.p({class: "formular description"}, "Ausführliche oder Manuelle Suche nach Sendern (2-5 Stunden)"),
+          html2.div(
+            {
+              class: "formular",
+              id: "scanFull"
+            },
+            html2.checkbox({
+              name: "keep_channels_full",
+              checked: true,
+              label: "Vorhandene Sender behalten"
+            }),
+            html2.br(),
+            html2.label({class:"label"}, "Start-Frequenz"),
+            getAutoSelect("uiStart", "scan_fstart"),
+            html2.textInput({
+              id: "uiStart",
+              name: "scan_fstart",
+              suffix: "MHz",
+              value: "",
+              attr: { maxlength: "8", size: "10" }
+            }),
+            html2.br(),
+            html2.label({class:"label"}, "End-Frequenz"),
+            getAutoSelect("uiEnd", "scan_fend"),
+            html2.textInput({
+              id: "uiEnd",
+              name: "scan_fend",
+              suffix: "MHz",
+              value: "",
+              attr: { maxlength: "8", size: "10" }
+            }),
+            html2.br(),
+            html2.label({class:"label"}, "Schrittweite"),
+            getAutoSelect("uiIncr", "scan_fincr"),
+            html2.textInput({
+              id: "uiIncr",
+              name: "scan_fincr",
+              suffix: "MHz",
+              value: "",
+              attr: { maxlength: "8", size: "10" }
+            }),
+            html2.br(),
+            html2.label({class:"label"}, "Symbolrate"),
+            getAutoSelect("uiSr", "scan_sr"),
+            html2.textInput({
+              id: "uiSr",
+              name: "scan_sr",
+              suffix: "MSym/s",
+              value: "",
+              attr: { maxlength: "8", size: "10" }
+            }),
+            html2.br(),
+            html2.label({class:"label"}, "Modulation"),
+            getAutoSelect("uiModulation", "scan_modulation"),
+            html2.selectBox({
+              id: "uiModulation",
+              name: "scan_modulation",
+              options: [
+                {text: "QAM16", value: "1"},
+                {text: "QAM32", value: "2"},
+                {text: "QAM64", value: "3"},
+                {text: "QAM128", value: "4"},
+                {text: "QAM256", value: "5"}
+              ]
+            }),
+            html2.br(),
+            html2.label({class:"label"}, "Netzwerk ID"),
+            getAutoSelect("uiNetwork", "scan_nid"),
+            html2.textInput({
+              id: "uiNetwork",
+              name: "scan_nid",
+              value: "",
+              attr: { maxlength: "8", size: "10" }
+            }),
+            html2.br(),
+            html2.checkbox({
+              name: "ignore_nit",
+              id: "viewIgnoreNit",
+              label: "Network Information Table (NIT) ignorieren"
+            })
+          )
+        ]
+      );
+      html2.add(jsl.get("content"), scanSettings);
+      jsl.hide("scanFull");
+      jsl.hide("uiStart");
+      jsl.hide("uiEnd");
+      jsl.hide("uiIncr");
+      jsl.hide("uiSr");
+      jsl.hide("uiModulation");
+      jsl.hide("uiNetwork");
+      resetParams();
+      jsl.setValue("uiModulation", "1");
+    })
+  }
+}
+function addDeactivateModal() {
+  let deactivateButton = jsl.get("uiSwitchDeactivate");
+  if (deactivateButton) {
+    deactivateButton.addEventListener("click", function(evt) {
+      jsl.removeClass(deactivateButton, "switch_on");
+      jsl.addClass(deactivateButton, "switch_off");
+      dialog.confirmNew(
+        html2.p({},
+          "Die FRITZ!Box muss einen Neustart durchführen, um das Live-TV zu deaktivieren.",
+        ), {
+          header: "Neustart notwendig",
+          label: "Live-TV deaktivieren",
+          okTitle: "Neustart",
+          okCallback: () => {
+            newval.submit("deactivate");
+          },
+          isOkPrimary: true,
+          cancelCallback: () => {
+            jsl.removeClass(deactivateButton, "switch_off");
+            jsl.addClass(deactivateButton, "switch_on");
+          }
+        }
+      )
+    })
+  }
+}
+function updateChannelInfos(data) {
+  jsl.setHtml("uiTvNum", data.tv_services);
+  jsl.setHtml("uiRadioNum", data.radio_services);
+  if (data.network) {
+    jsl.setHtml("uiProvider", "Kabelanbieter: " + data.network);
+  } else {
+    jsl.setHtml("uiProvider", "");
+  }
+}
+function init() {
+          jsl.writeDataLabel("uiTunerTable1");
+              jsl.writeDataLabel("uiTunerTable2");
+              jsl.writeDataLabel("uiTunerTable3");
+              jsl.writeDataLabel("uiTunerTable4");
+            let channelData = {
+        radio_services: "100", tv_services: "90", network: "Vodafone"
+      }
+    
+  updateChannelInfos(channelData);
+  addSearchModal();
+  addDeactivateModal();
+}
+ready.onReady(init);
+    function addManuParam(url, id) {
+      var scantypename, scantypeid;
+      scantypeid = id + "Type";
+      if (jsl.getValue(scantypeid) == "manu") {
+        scantypename = jsl.get(id).name + "_type";
+        url = addUrlParam( url, scantypename, "manu" );
+      }
+      return url;
+    }
+    function startScan() {
+      var url = encodeURI( "\x2fdvb\x2ftuner.lua" );
+      url = addUrlParam( url, "sid", "0000000000000000" );
+      url = addUrlParam( url, "no_sidrenew", 1 );
+      url = addUrlParam( url, "scan", "" );
+      url = addManuParam(url, "uiStart");
+      url = addManuParam(url, "uiEnd");
+      url = addManuParam(url, "uiIncr");
+      url = addManuParam(url, "uiSr");
+      url = addManuParam(url, "uiModulation");
+      url = addManuParam(url, "uiNetwork");
+      var progress = progressBar({
+        parentId: "uiProgress",
+        text: true,
+        initText: "Bitte warten...",
+        width: 200, height: 15
+      });
+      progress.create();
+      function request() {
+        ajaxGet( url, callback );
+      }
+      var gStatusErrorCount = 0;
+      function callback(xhr) {
+        var answer = JSON.parse(xhr.responseText || "{}");
+        var p;
+        if (answer && answer.scanning != undefined && answer.progress != undefined) {
+          p = Number(answer.progress);
+        }
+        if (p != undefined && !isNaN(p)) {
+          gStatusErrorCount = 0;
+          progress.move(p);
+          if (answer.channelInfos) {
+            updateChannelInfos(answer.channelInfos);
+          }
+          jsl.setHtml("uiStatus", answer.status);
+          jsl.setHtml("uiParams", answer.params);
+          if (p < 100 && answer.scanning) {
+            oldPage.setTimeout(request, 2000);
+            jsl.disableNode("viewSettings", true, true);
+            jsl.disable("uiReset");
+            jsl.disable("uiStartScan");
+            jsl.show("uiProgressHeadline");
+          }
+          else {
+            progress.destroy();
+            if (typeof wizard !== 'undefined' && wizard.enable) {
+              wizard.enable("forward");
+            }
+            jsl.enable("uiSpecStandardRadio");
+            jsl.enable("uiFullSpecRadio");
+            jsl.enable("viewKeepChannels");
+            jsl.enable("viewIgnoreNit");
+            jsl.show("uiStartScan");
+            jsl.enable("uiStartScan");
+            jsl.hide("uiStopScan");
+            jsl.hide("uiProgressHeadline");
+            jsl.disableNode("viewSettings", false, true);
+            if (jsl.getChecked("uiFullSpecRadio")) {
+              onSpecChange("fullspec");
+            }
+          }
+        }
+        else {
+          if (gStatusErrorCount > 10) {
+            progress.destroy();
+            if (typeof wizard !== 'undefined' && wizard.enable) {
+              wizard.enable("forward");
+            }
+            jsl.setText("uiStatus", "Scan Status konnte nicht ermittelt werden. Bitte führen Sie den Scan nochmal aus.");
+          }
+          else {
+            oldPage.setTimeout(request, 2000);
+            gStatusErrorCount++;
+          }
+        }
+      }
+      if (typeof wizard !== 'undefined' && wizard.disable) {
+        wizard.disable("forward");
+      }
+      request();
+    }
+    function getParent(id) {
+      var elem = jsl.get(id);
+      if (elem && elem.parentNode) {
+        return elem.parentNode;
+      }
+      return {}
+    }
+    function onAutoChange(event, id) {
+      var value = jsl.getValue(jsl.evtTarget(event));
+      jsl.setDisabled(id, value == "auto");
+      jsl.display(getParent(id), value == "manu");
+    }
+    function onMoreOptions(event) {
+      var div, img, isClosed;
+      div = jsl.get("viewMoreOptions");
+      if (div && !div.hasAttribute("disabled")) {
+        isClosed = div.style.display == "none";
+        jsl.display(div, isClosed);
+        img = jsl.get("viewMoreOptionsImg");
+        if (img) {
+          img.src = isClosed ? "/assets/icons/ic_triangle_up_blue.svg" : "/assets/icons/ic_triangle_down_blue.svg";
+        }
+      }
+      return false;
+    }
+    function resetParams() {
+      jsl.setValue("uiStart", "73,000");
+      jsl.setValue("uiEnd", "900,000");
+      jsl.setValue("uiIncr", "1,000");
+      jsl.setValue("uiSr", "6,900");
+      jsl.setValue("uiModulation", "0");
+      jsl.setValue("uiNetwork", "0");
+    }
+    function onSpecChange(spectype) {
+      if (spectype === "fullspec") {
+        jsl.setText("uiStartLabel", "Start");
+        jsl.show(getParent("uiEndLabel"));
+        jsl.show(getParent("uiIncrLabel"));
+      } else {
+        jsl.setText("uiStartLabel", "Frequenz");
+        jsl.hide(getParent("uiEndLabel"));
+        jsl.hide(getParent("uiIncrLabel"));
+      }
+    }
+    jsl.addEventhandlerForModuleUsage([
+      { id: "uiReset", event: "click", func: resetParams },
+      { id: "uiSpecStandardRadio", event: "click", func: () => onSpecChange("standard") },
+      { id: "uiFullSpecRadio", event: "click", func: () => onSpecChange("fullspec") },
+      { id: "toggleMoreOptions", event: "click", func: onMoreOptions, ret: true },
+      { class: "auto-select", event: "change", func: (evt) => onAutoChange(evt, evt.target.dataset.id) }
+    ]);
+          jsl.hide("uiProgressHeadline");
+      jsl.hide("uiStopScan");
+    
+ready.onReady(function () {
+  newval.init({
+    pid: "dvbTun",
+    oldpage: "/dvb/tuner.lua"
+  });
+  newval.addSubmitHandler({
+    name: "activate",
+    onBeforeSubmit: function() {
+      const activateDvb = h(ModalView,
+        {
+          visible: true,
+          maxWidth: 40,
+          cancelButton: true,
+          minLevel: 1100,
+          label: "Live-TV aktivieren",
+          header: "Neustart notwendig",
+          buttons: [{
+              name: "continue",
+              is: "primary-button",
+              content: "Neustart",
+              onClick: () => {
+                  newval.submit("activate");
+              }
+          }]
+        },
+        [
+          html2.p({},
+            "Die FRITZ!Box muss einen Neustart durchführen, um das Live-TV zu aktivieren."
+          )
+        ]
+      );
+      html2.add(jsl.get("content"), activateDvb);
+      return false;
+    }
+  });
+});
+</script>
+
+
+<form name="mainform" method="POST" action="/dvb/tuner.lua"><input value="0000000000000000" type="hidden" name="sid"><h2>Sendersuchlauf</h2><div class="searchimg"><img src="/assets/illustrations/dvb_off.svg"></div><div class="tv_radio_count"><div>TV-Sender <span id="uiTvNum" class="body1-semibold"></span></div><div>Radiosender <span id="uiRadioNum" class="body1-semibold"></span></div></div><h2 id="uiProgressHeadline">Sendersuche läuft...</h2><div id="uiProgress"></div><div id="uiProvider" class="description"></div><br><button id="uiStartScan" type="button">Sendersuchlauf starten</button><button id="uiStopScan" type="submit" name="stopscan">Sendersuchlauf stoppen</button><br><br><h2>Übertragungsinformation</h2><p>Hier sehen Sie technische Informationen zu den Programmen, die aktuell vom TV-Anschluss ins Heimnetz übertragen werden.</p><div><div id="uiTunerTable1" class="tuner"><div><fos-icon color="charcoal-gray-30" name="smartphone" decorative="true" size="4xl"></fos-icon></div><div>Bereit für Übertragung</div></div></div><div><button id="uiSwitchDeactivate" type="button" name="switchDeactivate" class="switch_on"></button><label for="uiSwitchDeactivate">Live-TV</label><div class="description">Deaktivieren Sie DVB-C, um weitere Kanäle ihrer FRITZ!Box für DOCSIS bereitzustellen.</div></div></form>
+<input id="oldPageXhrSid" type="hidden" value="0000000000000000"><input id="fdhidedata" type="hidden" value="{&quot;userUp&quot;:true,&quot;shareUsb&quot;:true,&quot;autoUp&quot;:true,&quot;liveTv&quot;:true,&quot;ssoSet&quot;:true,&quot;update&quot;:true,&quot;wizUpdate&quot;:true,&quot;rrd&quot;:true}"><input id="oldpageactive" type="hidden" value="/dvb/tuner.lua"><input id="oldPageTimeTillLogout" type="hidden" value="1200"><input id="gHelpPage" type="hidden" value="hilfe_dvb_dienste.html"><div id="domReady" style="display:none"></div>
+
+
+
+
