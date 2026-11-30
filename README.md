@@ -32,7 +32,7 @@ device if you don't use the core integration.
 | Event | When |
 |---|---|
 | `fritzbox_line_active_connection_changed` | the box fails over (e.g. `Cable` → `LTE`) or back; `previous`, `current`, `connection` |
-| `fritzbox_line_line_state_changed` | the cable/DSL line state changes (e.g. `training` → `ready`); `line_type`, `previous`, `current` |
+| `fritzbox_line_state_changed` | the cable/DSL line state changes (e.g. `training` → `ready`); `line_type`, `previous`, `current` |
 
 ```yaml
 triggers:

@@ -14,4 +14,4 @@ CONF_VERIFY_SSL = "verify_ssl"
 CONF_SCAN_INTERVAL = "scan_interval"
 
 EVENT_ACTIVE_CONNECTION_CHANGED = f"{DOMAIN}_active_connection_changed"
-EVENT_LINE_STATE_CHANGED = f"{DOMAIN}_line_state_changed"
+EVENT_LINE_STATE_CHANGED = f"{DOMAIN}_state_changed"
