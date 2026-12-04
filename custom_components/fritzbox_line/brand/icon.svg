@@ -1,11 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e53935"/><stop offset="1" stop-color="#8e1414"/></linearGradient></defs>
-  <rect x="16" y="16" width="480" height="480" rx="104" fill="url(#bg)"/>
-  <!-- router body -->
-  <rect x="96" y="300" width="320" height="96" rx="28" fill="#ffffff"/>
-  <circle cx="150" cy="348" r="12" fill="#43a047"/><circle cx="190" cy="348" r="12" fill="#43a047"/><circle cx="230" cy="348" r="12" fill="#fbc02d"/>
-  <!-- signal line -->
-  <polyline points="96,230 156,230 186,140 226,270 266,170 296,230 416,230" fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- cable -->
-  <path d="M256 396 C256 446 336 446 336 470" fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><defs><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#e53935"/><stop offset="1" stop-color="#8e1414"/></linearGradient></defs><rect width="480" height="480" x="16" y="16" fill="url(#bg)" rx="104"/><rect width="320" height="96" x="96" y="300" fill="#fff" rx="28"/><circle cx="150" cy="348" r="12" fill="#43a047"/><circle cx="190" cy="348" r="12" fill="#43a047"/><circle cx="230" cy="348" r="12" fill="#fbc02d"/><polyline fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="26" points="96 230 156 230 186 140 226 270 266 170 296 230 416 230"/><path fill="none" stroke="#fff" stroke-linecap="round" stroke-width="20" d="M256 396 C256 446 336 446 336 470"/></svg>
